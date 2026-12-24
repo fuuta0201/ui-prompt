@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>売上ダッシュボード</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="seed.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <h1>売上ダッシュボード</h1>
+      <label class="filter">
+        期間
+        <select id="period"></select>
+      </label>
+    </header>
+
+    <div class="dashboard-grid">
+      <section class="trend panel" aria-labelledby="trend-title">
+        <header class="section-header">
+          <h2 id="trend-title">売上の推移</h2>
+          <label class="filter">
+            販売チャネル
+            <select id="channel"></select>
+          </label>
+        </header>
+
+        <dl class="summary" aria-live="polite">
+          <div>
+            <dt>売上合計</dt>
+            <dd class="total-sales" id="total-sales"></dd>
+          </div>
+          <div>
+            <dt>注文件数</dt>
+            <dd id="total-orders"></dd>
+          </div>
+        </dl>
+
+        <div class="chart" id="chart">
+          <span class="axis-unit">万円</span>
+          <canvas id="plot" aria-hidden="true"></canvas>
+          <div class="day-controls" id="day-controls" aria-label="日別の売上と注文件数"></div>
+          <div class="day-detail" id="day-detail" aria-hidden="true" hidden></div>
+        </div>
+      </section>
+
+      <div class="report-column">
+        <section class="comparison panel" aria-labelledby="comparison-title">
+          <h2 id="comparison-title">チャネル別の実績</h2>
+          <div class="comparison-head" aria-hidden="true">
+            <span>販売チャネル</span><span>売上</span><span>注文件数</span>
+          </div>
+          <ul class="channel-results" id="channel-results"></ul>
+        </section>
+
+        <section class="exceptions panel" id="exceptions" aria-labelledby="exceptions-title">
+          <h2 id="exceptions-title">未集計日</h2>
+          <dl class="exception-days" id="exception-days"></dl>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

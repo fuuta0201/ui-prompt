@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>売上ダッシュボード</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="seed.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <h1>売上ダッシュボード</h1>
+      <div class="filters">
+        <label for="period">期間</label>
+        <select id="period"></select>
+        <label for="channel">対象チャネル</label>
+        <select id="channel"></select>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <section class="panel trend-panel" aria-labelledby="trend-title">
+        <dl class="summary" aria-label="期間の実績">
+          <div>
+            <dt>売上合計</dt>
+            <dd id="total-sales"></dd>
+          </div>
+          <div>
+            <dt>注文件数</dt>
+            <dd id="total-orders"></dd>
+          </div>
+        </dl>
+        <div class="trend">
+          <div class="trend-heading">
+            <h2 id="trend-title">日別売上</h2>
+            <span class="axis-unit">万円</span>
+          </div>
+          <div class="graph" id="graph" role="group" aria-label="日別売上グラフ"></div>
+          <div class="daily" aria-live="polite" aria-atomic="true">
+            <div class="daily-date">
+              <time id="detail-date"></time>
+              <span class="status" id="detail-status" hidden></span>
+            </div>
+            <dl class="daily-values">
+              <div><dt>売上</dt><dd id="detail-sales"></dd></div>
+              <div><dt>注文件数</dt><dd id="detail-orders"></dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel channels-panel" aria-labelledby="channels-title">
+          <h2 id="channels-title">チャネル別実績</h2>
+          <table aria-labelledby="channels-title">
+            <thead>
+              <tr><th scope="col">チャネル</th><th scope="col">売上</th><th scope="col">注文件数</th></tr>
+            </thead>
+            <tbody id="channel-results"></tbody>
+          </table>
+        </section>
+        <section class="panel missing-panel" id="missing-panel" aria-labelledby="missing-title" hidden>
+          <h2 id="missing-title">未集計日</h2>
+          <ul id="missing-results"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

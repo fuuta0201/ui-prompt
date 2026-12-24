@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>経費承認</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="seed.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>経費承認</h1>
+    </header>
+    <div class="toolbar">
+      <nav class="tabs" aria-label="申請の状態">
+        <a href="#status=pending" data-status="pending" aria-current="page">審査待ち</a>
+        <a href="#status=approved" data-status="approved">承認済み</a>
+        <a href="#status=returned" data-status="returned">差し戻し済み</a>
+      </nav>
+      <div class="search">
+        <label for="query" class="visually-hidden">申請を検索</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="query" type="search" placeholder="申請を検索" autocomplete="off"
+          title="用途、申請者、部門、分類、申請番号で検索">
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="queue" aria-label="申請一覧">
+        <div class="queue-head" aria-hidden="true">
+          <span>用途</span><span>申請者</span><span>金額</span><span></span>
+        </div>
+        <ul id="queue" class="queue-list"></ul>
+        <p id="empty" class="empty" hidden></p>
+        <button id="more" class="more" type="button" hidden>もっと見る</button>
+      </section>
+      <section id="detail" class="detail" aria-label="申請の明細" hidden></section>
+    </div>
+    <p id="announcement" class="visually-hidden" role="status"></p>
+  </main>
+</body>
+</html>

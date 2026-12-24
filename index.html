@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>シフト調整</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="seed.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page masthead-inner">
+      <svg class="app-icon" width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M8 3.5v4m8-4v4m-12 3h16m-12 5h2m4 0h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span>シフト調整</span>
+    </div>
+  </header>
+  <main class="page" id="app"></main>
+  <p id="feedback" class="sr-only" role="status"></p>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

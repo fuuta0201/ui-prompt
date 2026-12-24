@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>シフト調整</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="seed.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>シフト調整</h1>
+      <div class="filters">
+        <div class="filter-field">
+          <label for="store">店舗</label>
+          <select id="store"></select>
+        </div>
+        <div class="filter-field">
+          <label for="week">週</label>
+          <select id="week"></select>
+        </div>
+        <div class="week-actions">
+          <button id="previous-week" class="icon-button previous" type="button" title="前の週" aria-label="前の週"></button>
+          <button id="next-week" class="icon-button next" type="button" title="次の週" aria-label="次の週"></button>
+          <button id="today-week" type="button">今週</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="schedule" aria-labelledby="schedule-heading">
+        <div class="schedule-header">
+          <h2 id="schedule-heading">週間シフト</h2>
+          <span class="number-label" title="各時間帯の全体を担当できる人数を数えます">担当人数 / 必要人数</span>
+        </div>
+        <div class="schedule-scroll" tabindex="0" role="region" aria-label="週間シフト表">
+          <table id="schedule" aria-labelledby="schedule-heading"></table>
+        </div>
+      </section>
+
+      <aside class="editor" aria-labelledby="editor-heading">
+        <header class="editor-header">
+          <h2 id="editor-heading">シフトを追加</h2>
+          <p id="selected-date"></p>
+        </header>
+        <form id="shift-form">
+          <div class="time-fields">
+            <div class="field">
+              <label for="start">開始</label>
+              <input id="start" type="time" required>
+            </div>
+            <div class="field">
+              <label for="end">終了</label>
+              <input id="end" type="time" required>
+            </div>
+          </div>
+          <div class="field staff-field">
+            <label for="staff">担当者</label>
+            <select id="staff" required></select>
+          </div>
+          <div id="preview" aria-live="polite"></div>
+          <div class="form-footer">
+            <button type="submit" id="save" disabled>シフトを保存</button>
+            <p id="status" role="status"></p>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
